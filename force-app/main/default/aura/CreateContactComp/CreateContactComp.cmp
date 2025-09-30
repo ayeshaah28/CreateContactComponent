@@ -1,0 +1,11 @@
+<aura:component access="global" controller="CreateContactController" implements="flexipage:availableForAllPageTypes">
+    <aura:attribute name="email" type="String"/>
+    <aura:attribute name="message" type="String"/>
+
+    <lightning:input label="Email" value="{!v.email}" />
+    <lightning:button label="Create Contact" onclick="{!c.handleClick}" />
+
+    <aura:if isTrue="{!not(empty(v.message))}">
+        <p>{!v.message}</p>
+    </aura:if>
+</aura:component>
