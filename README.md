@@ -1,18 +1,39 @@
-# Salesforce DX Project: Next Steps
+# Create Contact Component
 
-Now that you’ve created a Salesforce DX project, what’s next? Here are some documentation resources to get you started.
+This project demonstrates a simple Salesforce Lightning Component that creates a Contact and sends a welcome email if the email format ends in '.org'.
 
-## How Do You Plan to Deploy Your Changes?
+## Features
+- Input field for email
+- Create Contact button
+- Validation for verifying email ending with '.org'
+- Sends welcome email using a trigger and queueable apex
 
-Do you want to deploy a set of changes, or create a self-contained application? Choose a [development model](https://developer.salesforce.com/tools/vscode/en/user-guide/development-models).
+## How to Use
+1. Deploy the component and Apex code to Salesforce.
+2. Use the component in a Lightning App.
+3. Enter '.org' email and click "Create Contact".
 
-## Configure Your Salesforce DX Project
+## Components
+- Aura Component - 
+    * CreateContactComp.cmp
+    * CreateContactComp.js
+- Apex Trigger - ContactTrigger.trigger
+- Apex Classes - 
+    * CreateContactController.cls
+    * CreateContactControllerTest.cls
+    * ContactEmailNotifyJob.cls
 
-The `sfdx-project.json` file contains useful configuration information for your project. See [Salesforce DX Project Configuration](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_ws_config.htm) in the _Salesforce DX Developer Guide_ for details about this file.
+## Errors Identified
+- Made the aura component available for use.
+- Getting error when passing invalid data orand null values. Resolved by adding validations in controller class and adding getError() to catch and display AuraExceptions.
+- Duplication check in controller class.
+- The email notification are supposed to be send using after trigger rather than before triggers. Also made sure it is bulkified using queueable apex.
+- Created test class to ensure code coverage.
 
-## Read All About It
+## Validations
+1. Null values are not accepted
+2. Anything other than emails ending in '.org' are not accepted
+3. Checked for duplication
 
-- [Salesforce Extensions Documentation](https://developer.salesforce.com/tools/vscode/)
-- [Salesforce CLI Setup Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_intro.htm)
-- [Salesforce DX Developer Guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_dev.meta/sfdx_dev/sfdx_dev_intro.htm)
-- [Salesforce CLI Command Reference](https://developer.salesforce.com/docs/atlas.en-us.sfdx_cli_reference.meta/sfdx_cli_reference/cli_reference.htm)
+## Author
+Ayesha Husain
